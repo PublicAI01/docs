@@ -10,17 +10,17 @@ The short version:
 
 ### During the beta: what is collected
 
-Only **`claude-fable-5`**, **`claude-fable-5-1`**, **`claude-fable-5-2`**, **`claude-opus-5`** and **`claude-opus-5-5`** coding sessions are collected and rewarded right now. If you are already on one of those, there is nothing to do. Otherwise switching takes one flag:
+Only **`claude-fable-5`**, **`claude-fable-5-1`**, **`claude-fable-5-2`**, **`claude-opus-5`**, **`claude-opus-5-5`** and **`claude-opus-5-6`** coding sessions are collected and rewarded right now. If you are already on one of those, there is nothing to do. Otherwise switching takes one flag:
 
 ```bash
 # One-off: launch Claude Code on a collected model
-claude --model claude-opus-5-5
+claude --model claude-opus-5-6
 
 # Make it stick for every session (add to your shell profile)
-export ANTHROPIC_MODEL=claude-opus-5-5
+export ANTHROPIC_MODEL=claude-opus-5-6
 ```
 
-Inside a running session you can also type `/model claude-opus-5-5` (or `/model claude-opus-5`, `/model claude-fable-5`, `/model claude-fable-5-1` or `/model claude-fable-5-2`).
+Inside a running session you can also type `/model claude-opus-5-6` (or `/model claude-opus-5-5`, `/model claude-opus-5`, `/model claude-fable-5`, `/model claude-fable-5-1` or `/model claude-fable-5-2`). Claude Opus 5.6 needs Claude Code 2.1.354 or later; run `claude update` to upgrade.
 
 What happens to everything else:
 
@@ -28,7 +28,7 @@ What happens to everything else:
 * Rejected data is **not retroactively accepted** if the scope later widens — please don't keep uploading in the hope that it will be.
 * Sessions waiting on manual review are kept until a decision is made.
 
-`claude-opus-5` and `claude-opus-5-5` calls currently earn 33% of the token rate; the other collected models earn the full rate (§1, _Some models earn a share of the token rate_).
+`claude-opus-5`, `claude-opus-5-5` and `claude-opus-5-6` calls currently earn 33% of the token rate; the other collected models earn the full rate (§1, _Some models earn a share of the token rate_).
 
 Tip: sessions recorded with thinking effort set to `max` are more valuable to the current buyer. That is a recommendation, not a requirement — every effort level is accepted and rewarded the same.
 
@@ -106,13 +106,13 @@ Every collected model is accepted the same way, but not every model earns the sa
 | Model | Share of the token rate |
 | --- | --- |
 | `claude-fable-5`, `claude-fable-5-1`, `claude-fable-5-2` | full rate |
-| `claude-opus-5`, `claude-opus-5-5` | **33%** |
+| `claude-opus-5`, `claude-opus-5-5`, `claude-opus-5-6` | **33%** |
 
 **The rule.**
 
 * The share is decided per call, by the model that answered that call. In a session that uses more than one model, each call earns its own model's share.
-* A `claude-opus-5` or `claude-opus-5-5` call earns `tokens × rate × 0.33`.
-* This rule and the proxy rule above both apply, and they multiply: a `claude-opus-5` or `claude-opus-5-5` call the recording proxy didn't see earns `tokens × rate × 0.25 × 0.33`.
+* A `claude-opus-5`, `claude-opus-5-5` or `claude-opus-5-6` call earns `tokens × rate × 0.33`.
+* This rule and the proxy rule above both apply, and they multiply: a `claude-opus-5`, `claude-opus-5-5` or `claude-opus-5-6` call the recording proxy didn't see earns `tokens × rate × 0.25 × 0.33`.
 * The tokens of these calls are still counted in full — in **Total Tokens Contributed**, in the **Tokens** column of **My data**, and against the daily volume caps. Only the USD amount is reduced.
 * Whether a session is accepted, held or rejected (§2) is decided separately from this rule.
 
