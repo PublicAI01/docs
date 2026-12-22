@@ -1,6 +1,6 @@
 # Rewards
 
-_Last updated: November 20, 2026. This page is the program rules referred to in §5 of the [Beta Program Terms](https://trajector.publicai.io/legal/beta-terms)._
+_Last updated: December 22, 2026. This page is the program rules referred to in §5 of the [Beta Program Terms](https://trajector.publicai.io/legal/beta-terms)._
 
 Trajector pays you for the coding sessions you contribute. This page explains exactly how much you earn, when it lands in your balance, and how you get it out.
 
@@ -166,15 +166,16 @@ Something stops the session being accepted for now, and it earns nothing _yet_. 
 
 A held session that is later accepted — on its own or by a reviewer — is credited at that point exactly as if it had been accepted on arrival. Nothing is lost by being held. You can delete a held session yourself from **My data** at any time before you claim it.
 
-#### ❌ Rejected — never credited
+#### ❌ Rejected — not credited
 
-Rejection is reserved for fraud, for content we will never license, and for sessions without reasoning summaries; it is final:
+We reject sessions that are not your own work with a coding agent, or that fall outside what we collect. Examples include:
 
-* **Forged trajectories.** Sessions that were not produced by a real agent run.
-* **The same content uploaded from more than one account.** One recording, one payment. Coordinated re-uploading across accounts is the thing this check exists to stop.
-* **Sessions without reasoning summaries**, first uploaded from Oct 17, 2026. They carry no record of the model's reasoning, which is what the buyer pays for. The rule, and how to turn summaries on for each way you run Claude Code, are on the [Reasoning summaries](reasoning-summaries.md) page.
+* **Fabricated sessions:** sessions not produced by a real agent run.
+* **Sessions shared across accounts:** the same content uploaded from more than one account.
+* **Sessions you did not direct:** sessions run by an orchestrator or another agent, where the work is not driven by your own prompts.
+* **Sessions missing required data**, such as reasoning summaries (required for sessions first uploaded on or after Oct 17, 2026; see [Reasoning summaries](reasoning-summaries.md)).
 
-Everything else is held for review rather than rejected.
+We treat materially similar cases the same way. When we are unsure about a session, we hold it for review instead.
 
 ***
 
