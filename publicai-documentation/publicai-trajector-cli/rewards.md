@@ -1,6 +1,6 @@
 # Rewards
 
-_Last updated: December 26, 2026. This page is the program rules referred to in §5 of the [Beta Program Terms](https://trajector.publicai.io/legal/beta-terms)._
+_Last updated: December 30, 2026. This page is the program rules referred to in §5 of the [Beta Program Terms](https://trajector.publicai.io/legal/beta-terms)._
 
 Trajector pays you for the coding sessions you contribute. This page explains exactly how much you earn, when it lands in your balance, and how you get it out.
 
@@ -80,7 +80,7 @@ The rule applies from 17 September 2026. It changes the USD amount of a reward, 
 
 * A _call_ is one request to the model and its response. Rewards are computed per call.
 * The recording proxy **saw** a call when it handled that call's request and response on your machine. Every call of a session shown as _Recording proxy_ in **My data** was seen. In a session shown as _Proxy + local file_, each call counts on its own: the calls the proxy handled were seen, the calls it missed were not.
-* The proxy **didn't see** a call when neither of two things happened: the proxy did not handle it, and the CLI did not record it live. _Recorded live_ means the CLI was following the session file while the session was still running, and the parts of it reached our servers while the work was still going on — our clocks, not yours, decide that. A call of a session backfilled from your local history, or uploaded in one go after the work was finished, was not seen.
+* The proxy **didn't see** a call when neither of two things happened: the proxy did not handle it, and the CLI did not record it live. _Recorded live_ means the CLI was following the session file while the session was still running, and we received it while the work was still going on. A call of a session backfilled from your local history, or uploaded in one go after the work was finished, was not seen.
 
 **The rule.**
 
@@ -95,7 +95,7 @@ The rule applies from 17 September 2026. It changes the USD amount of a reward, 
 
 **Why the proxy is the witness.** The proxy is the part of Trajector that handles a call as it happens. A session file, on its own, is written by Claude Code and read after the fact: nothing in it can be checked against a record we made ourselves. Paying the full rate for that would make a fabricated session file worth as much as a real recording.
 
-**Why live recording counts too.** A session file that reaches us _while the session is still running_ carries one thing a file uploaded afterwards does not: the times its parts arrived at our servers, measured by our clocks. Work that is really happening arrives in step with itself — a morning of work cannot arrive in ten seconds. That arrival rhythm is ours, not yours, and it is what a live recording is paid on. Nothing you send us about when something happened is part of this: only when we received it.
+**Why live recording counts too.** A session file that reaches us _while the session is still running_ gives us our own record of the work as it happened. A file uploaded afterwards does not.
 
 This matters most if you cannot run the proxy at all. The Claude desktop app talks to Anthropic directly and ignores the settings the CLI uses, so there is no proxy to run — those sessions are not a lower tier of trust, they simply have no proxy available. Running Claude Code through the CLI's recording proxy — the default when the CLI is installed and enabled — still means the proxy sees every call, and is the simplest way to earn the full rate.
 
