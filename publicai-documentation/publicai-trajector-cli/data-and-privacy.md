@@ -2,7 +2,7 @@
 
 The client is fully open source. Every statement on this page can be checked against the code in [PublicAI01/trajector-cli](https://github.com/PublicAI01/trajector-cli), and the authoritative version lives in that repository's `PRIVACY.md`.
 
-This page describes version **`2026-10-14`** of the data agreement — the version `trajector enable` shows you in full and records when you accept it. The agreement and this page state the same terms and change together; the version is the day the build carrying those terms was released.
+This page describes version **`2026-12-31`** of the data agreement — the version `trajector enable` shows you in full and records when you accept it. The agreement and this page state the same terms and change together; the version is the day the build carrying those terms was released.
 
 ### What is collected
 
@@ -62,13 +62,14 @@ Records are observed facts and are never rewritten. Model identifiers, thinking 
 
 Recorded calls, recorded session lines, and recorded git observations wait in a local spool, in files readable only by your user account (`0600`/`0700`), under a 2 GiB quota. A full spool stops recording; it never evicts what is already captured. Trajector only reads the session files Claude Code writes; it never writes to them.
 
-Before anything is uploaded, records from every source pass the **same local redaction pass**. It masks secrets — API keys, tokens, passwords, credential-shaped strings — and personally identifying strings such as email addresses and phone numbers, while preserving JSON structure, message order, tool-call pairing, and thinking signatures.
+Before anything is uploaded, records from every source pass the **same local redaction pass**. It masks secrets — API keys, tokens, passwords — and personally identifying strings such as email addresses and phone numbers, while preserving JSON structure, message order, tool-call pairing, and thinking signatures.
 
 Besides the shapes of known kinds of credentials, the pass recognises a credential by what stands around it:
 
 * **By the key that names it.** A value under a key such as `password`, `token`, `secret`, `api_key`, `client_secret` or `SIGNING_KEY` is masked when it has the shape of a secret — long enough, and mixing letters with digits or symbols — and is not a placeholder, a name, or a reference such as a path, a URL or a variable. It does not matter whether it is written as `key: value`, `key=value`, a JSON field, or the two arguments of a call such as `setenv("KEY", "…")`.
 * **By a login target beside it.** A password within three lines of `user@host`, an IPv4 address or a `host:` line is masked when it is at least four characters long, and so is the password after `user@host pass` and the `-p` argument of `sshpass`.
 * **Each key on its own.** Several keys on one line, as in `api_key=…&client_secret=…`, are each read on their own.
+* **A random string just after the name of a secret.** It is masked however the two are joined, as in `process.env.API_KEY || "…"`, `["--token", "…"]`, or an `Authorization` or `Cookie` header.
 * **What is already hidden stays as it is.** A value that holds `***` or `...`, such as `sk-****Ab12`, is a key shown masked or cut short, and neither rule above takes it for a secret. Under a database password key, in a connection string, and in a JSON password beside host and user keys, such a value is still masked.
 
 #### Masked, or uploaded as observed
@@ -82,7 +83,11 @@ Besides the shapes of known kinds of credentials, the pass recognises a credenti
 
 Trajector does not rewrite an observation, because rewriting it would destroy the record.
 
-**Unredacted text never leaves your machine.** Images and documents are not text: redaction cannot see what they show, so they are uploaded as recorded unless you turn their upload off.
+**Redaction is best-effort.** We mask secrets and personal data on your machine before upload, and again on our servers before delivery to buyers. Both passes can miss some, and what they miss may be in the data we sell. Do not enable trajector in projects with secrets you cannot expose.
+
+Nothing is masked for being random alone, because hashes, identifiers and code look much the same. A secret in no known format, with no name just before it, is uploaded as written; so can be one that is short, made of letters alone, or in hexadecimal. Email addresses at domains reserved for examples and tests, such as `example.com`, are not masked either.
+
+Images and documents are not text: redaction cannot see what they show, so they are uploaded as recorded unless you turn their upload off.
 
 #### Images and documents
 

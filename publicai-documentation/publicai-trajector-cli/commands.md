@@ -96,7 +96,7 @@ Recording: on (1 project(s))
 ```
 
 {% hint style="info" %}
-If the agreement text changes, recording pauses and `enable` asks you to reconfirm. It will say `The data agreement changed since you last accepted it.` before showing the new text. Upgrading to 0.5.0 is such a change: the agreement moves to version `2026-10-14`. Run it with `--no-proxy` and `--no-earlier` if the project uses them: `enable` installs the shape you give it, and without `--no-earlier` it collects the session files the project had before it was first enabled.
+If the agreement text changes, `enable` says `The data agreement changed since you last accepted it.`, shows the new text and asks you to accept it. Recording pauses until then only if the version you accepted no longer covers what this release records; for 0.8.4 that is a version before `2026-11-18`. Run it with `--no-proxy` and `--no-earlier` if the project uses them: `enable` installs the shape you give it, and without `--no-earlier` it collects the session files the project had before it was first enabled.
 {% endhint %}
 
 | Flag           | Effect                                                                                                                    |

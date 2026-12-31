@@ -108,9 +108,9 @@ If you installed into another directory, set `TRAJECTOR_INSTALL_DIR` to it again
 
 If a package manager owns the installation, `upgrade` says so and hands the job back to that manager rather than overwriting its files.
 
-A release that changes the data agreement bumps its version, and recording pauses until you reconfirm. After upgrading, the next `trajector enable` shows the updated agreement and asks you to accept it once; forwarding is untouched while the pause stands. Run it in any project you enabled, with the options that project was enabled with (`--no-proxy`, `--no-earlier`): `enable` installs the recording shape you give, and without `--no-earlier` it collects the session files the project had before it was first enabled.
+A release that changes the data agreement bumps its version. If the version you accepted still covers what the new release records, recording goes on and the upgrade tells you what changed. If it does not, recording pauses until you reconfirm: after upgrading, the next `trajector enable` shows the updated agreement and asks you to accept it once; forwarding is untouched while the pause stands. Run it in any project you enabled, with the options that project was enabled with (`--no-proxy`, `--no-earlier`): `enable` installs the recording shape you give, and without `--no-earlier` it collects the session files the project had before it was first enabled.
 
-0.5.0 is such a release: the agreement moves to version `2026-10-14`. Recording pauses after the upgrade until you run `trajector enable` once (with `--no-proxy` and `--no-earlier` if you use them) and confirm it.
+0.8.4 moves the agreement to version `2026-12-31`, which says that redaction is best-effort. Recording goes on if you accepted version `2026-11-18`, the one since 0.7.0. If you accepted an earlier one, it pauses until you run `trajector enable` once (with `--no-proxy` and `--no-earlier` if you use them) and confirm.
 
 ### Uninstalling
 
